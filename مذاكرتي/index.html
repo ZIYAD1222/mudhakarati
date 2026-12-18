@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مذاكرتي: ملخص دروسك ومصطلحاتها</title>
+<meta name="claude:search" content="أداة مذاكرة بالعربية: تلصق نص الدرس أو ترفع ملف فتحصل على ملخص عربي وأهم المصطلحات بالإنجليزي مع ترجمتها وأسئلة مراجعة واختبار تفاعلي. بجانب كل ملخص شات ملاحظات تكتب فيه مثل احذف سلايد أو شيل موضوع فيتعدل الملخص. واجهة هادئة بألوان نيلية ومواد مرتبة كمجلدات. تشبه تطبيق ملخصات دراسية.">
+<meta name="description" content="مذاكرتي: موقع مذاكرة بالعربي، ارفع درسك واحصل على ملخص عربي وأهم المصطلحات بالإنجليزي مع ترجمتها وأسئلة مراجعة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5fa,#0f1124);--card:light-dark(#ffffff,#181b33);--soft:light-dark(#eeeef8,#1f2342);
+--ink:light-dark(#1c2040,#e8e9f6);--mut:light-dark(#5b6084,#a2a6c6);--bd:light-dark(#e1e2ef,#2b2f55);
+--ac:light-dark(#3a3eb4,#a3a6ff);--on:light-dark(#ffffff,#10122a);--acb:light-dark(#e9e9fb,#262a55);
+--band:light-dark(#2c2f8e,#171a40);--hot:light-dark(#e2553a,#ff8f73);--hotb:light-dark(#fdece8,#3a2224);
+--ok:light-dark(#1d7f55,#62d49e);--okb:light-dark(#e3f5ec,#173328);--no:light-dark(#c0392b,#ff8a7d);--nob:light-dark(#fbe8e6,#3a1f22);
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.3}
+h1{font-size:clamp(32px,6vw,46px);margin:0}
+h2{font-size:1.15rem;margin:0}
+h3{font-size:1.02rem;color:var(--ac);margin:1.1rem 0 .3rem;font-weight:700}
+h4{margin:.9rem 0 .15rem;font-size:1rem}
+a{color:var(--ac)}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+.m{color:var(--mut);font-size:.92rem}
+/* top band */
+header{background:var(--band);color:#fff;padding:28px 0 64px}
+header .m{color:#cfd1f5;font-size:1rem;margin-top:6px;max-width:60ch}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--hot);display:grid;place-items:center;flex:none}
+main{margin-top:-40px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 1px 2px rgb(20 20 60/.04),0 8px 24px rgb(20 20 60/.05)}
+/* fields */
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acb)}
+select{font:inherit;font-size:.92rem;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:0 14px;min-height:40px}
+/* buttons */
+button,.b2{font:inherit;font-size:.92rem;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:var(--ac);color:var(--on);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+button:hover{filter:brightness(1.07)}
+button:focus-visible,.b2:focus-within,summary:focus-visible{outline:3px solid var(--acb);outline-offset:2px}
+button.ghost,.b2{background:var(--soft);color:var(--ink);border-color:transparent}
+button.ghost:hover,.b2:hover{background:var(--acb);color:var(--ac);filter:none}
+button.warn{background:none;color:var(--no)}button.warn:hover{background:var(--nob)}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:12px;margin-top:12px;border-top:1px solid var(--bd)}
+.bar .sp{flex:1}
+/* overflow menu */
+details.more{position:relative}
+details.more>summary{list-style:none;cursor:pointer;min-height:40px;padding:0 16px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;font-size:.92rem;font-weight:500}
+details.more>summary::-webkit-details-marker{display:none}
+details.more[open]>summary{background:var(--acb);color:var(--ac)}
+details.more .menu{position:absolute;inset-inline-end:0;top:46px;z-index:5;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:6px;min-width:210px;box-shadow:0 12px 30px rgb(10 10 40/.18);display:grid;gap:2px}
+.menu button{background:none;color:var(--ink);justify-content:flex-start;border-radius:10px;width:100%}
+.menu button:hover{background:var(--soft);filter:none}.menu button.warn{color:var(--no)}
+.menu select{width:100%;border-radius:10px}
+/* home */
+.addsub{display:flex;gap:10px;flex-wrap:wrap}.addsub input{flex:1 1 220px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.sub{cursor:pointer;display:flex;flex-direction:column;gap:6px;margin:0;transition:transform .15s,border-color .15s}
+.sub:hover{transform:translateY(-2px);border-color:var(--ac)}
+.sub .ic{width:42px;height:42px;border-radius:12px;background:var(--acb);color:var(--ac);display:grid;place-items:center;font-weight:800;font-family:"Noto Kufi Arabic",sans-serif}
+.sub .bar{margin-top:auto}
+/* subject page */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h2{font-size:clamp(22px,3.5vw,30px);flex:1}
+.drop{border:2px dashed var(--bd);border-radius:14px;padding:14px;text-align:center;background:var(--bg)}
+.drop.on{border-color:var(--ac);background:var(--acb)}
+.tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px;margin:4px 0 14px}
+.tabs button{background:none;color:var(--mut);min-height:38px}
+.tabs button.on{background:var(--ac);color:var(--on)}
+/* lesson */
+.lh{display:flex;gap:12px;align-items:flex-start}
+.lh .t{flex:1}
+.pill{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.pill.n{background:var(--hotb);color:var(--hot)}
+.lb{display:grid;gap:18px;margin-top:10px}
+@media(min-width:900px){.lb.two{grid-template-columns:minmax(0,1fr) 340px}.lb.two .nt{position:sticky;top:12px;align-self:start}}
+.sum{font-size:1rem}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border-bottom:1px solid var(--bd);padding:8px 12px;text-align:start;vertical-align:top}
+tr:last-child td{border-bottom:0}th{background:var(--acb);color:var(--ac);font-weight:700}
+ul,ol{padding-inline-start:22px;margin:.3rem 0}li{margin:.2rem 0}
+li::marker{color:var(--ac)}
+/* notes chat */
+.nt{background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.nt .hd{display:flex;align-items:center;gap:8px}.nt .hd b{flex:1}
+.nl{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;padding:2px}
+.bb{max-width:88%;padding:8px 12px;border-radius:14px;font-size:.93rem;line-height:1.65;white-space:pre-wrap}
+.bb.u{align-self:flex-start;background:var(--ac);color:var(--on);border-end-start-radius:4px}
+.bb.a{align-self:flex-end;background:var(--card);border:1px solid var(--bd);border-end-end-radius:4px}
+.bb.a.err{border-color:var(--no);color:var(--no)}
+.bb.x{opacity:.5;text-decoration:line-through}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{opacity:.25}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:32px;padding:0 12px;font-size:.84rem;background:var(--card);color:var(--mut);border-color:var(--bd)}
+.chips button:hover{color:var(--ac);border-color:var(--ac);filter:none}
+.nf{display:flex;gap:8px;align-items:flex-end}
+.nf textarea{margin:0;resize:none;min-height:44px;max-height:140px;background:var(--card)}
+.nf button{min-height:44px;flex:none}
+.nt .ft{display:flex;gap:6px;flex-wrap:wrap}.nt .ft button{min-height:34px;padding:0 12px;font-size:.84rem;background:none;color:var(--mut)}
+.nt .ft button:hover{background:var(--card);color:var(--ac);filter:none}
+/* quiz */
+.qb{border:1px solid var(--ac);border-radius:16px;padding:16px;margin:12px 0;background:var(--acb)}
+.pb{height:8px;background:var(--card);border-radius:99px;overflow:hidden;margin-bottom:8px}.pb i{display:block;height:100%;background:var(--ac);transition:width .4s}
+button.opt{display:flex;width:100%;justify-content:flex-start;text-align:start;white-space:normal;background:var(--card);color:var(--ink);border:1px solid var(--bd);margin:8px 0;padding:12px 16px;border-radius:14px;min-height:48px}
+button.opt:not(:disabled):hover{border-color:var(--ac);filter:none}button.opt:disabled{opacity:1}
+button.opt.ok{border:2px solid var(--ok);background:var(--okb);animation:pop .35s}
+button.opt.no{border:2px solid var(--no);background:var(--nob);animation:shk .35s}
+.fb{margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}
+@keyframes pop{50%{transform:scale(1.03)}}@keyframes shk{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.empty{text-align:center;padding:30px 18px}
+/* three-dots menu */
+details.more>summary.dots3{padding:0;width:40px;justify-content:center}
+/* tree view */
+.tree{margin:.4rem 0 .8rem}
+.tree ul{list-style:none;margin:0;padding-inline-start:22px}
+.tree>ul{padding-inline-start:10px}
+.tree li{position:relative;padding:5px 0;padding-inline-start:18px}
+.tree li::before{content:"";position:absolute;inset-inline-start:0;top:0;height:1.25em;width:14px;border-inline-start:2px solid var(--ac);border-bottom:2px solid var(--ac);border-end-start-radius:9px;opacity:.55}
+.tree li::after{content:"";position:absolute;inset-inline-start:0;top:1.25em;bottom:0;border-inline-start:2px solid var(--ac);opacity:.55}
+.tree li:last-child::after{display:none}
+.tree li::marker{content:none}
+.nd{display:inline-block;padding:3px 12px;border-radius:10px;background:var(--soft);line-height:1.6}
+.nd.root{background:var(--ac);color:var(--on);font-weight:700;padding:5px 14px}
+.tree>ul>li>.nd{background:var(--acb);color:var(--ac);font-weight:500}
+/* mind map (top-down) */
+.map{overflow-x:auto;padding:6px 2px 12px;margin:.4rem 0 .8rem}
+.map ul{display:flex;justify-content:center;list-style:none;margin:0;padding:18px 0 0;position:relative}
+.map>ul{padding-top:0;width:max-content;min-width:100%}
+.map li{display:flex;flex-direction:column;align-items:center;position:relative;padding:18px 5px 0}
+.map li::marker{content:none}
+.map li::before,.map li::after{content:"";position:absolute;top:0;width:50%;height:18px;border-top:2px solid var(--ac);opacity:.55}
+.map li::before{left:0}.map li::after{right:0;border-left:2px solid var(--ac)}
+.map li:first-child::after{display:none}.map li:first-child::before{border-right:2px solid var(--ac);border-top-right-radius:10px}
+.map li:last-child::before{display:none}.map li:last-child::after{border-top-left-radius:10px}
+.map li:only-child::before{display:none}.map li:only-child::after{display:block;border-top:0;border-radius:0}
+.map>ul>li{padding-top:0}.map>ul>li::before,.map>ul>li::after{display:none}
+.map ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--ac);opacity:.55}
+.map .nd{max-width:170px;text-align:center;font-size:.9rem;border:1px solid var(--bd);background:var(--card)}
+.map .nd.root{font-size:1rem;border-color:var(--ac);background:var(--ac)}
+.map>ul>li>ul>li>.nd{background:var(--acb);color:var(--ac);border-color:transparent;font-weight:500}
+/* upload instructions chat */
+.ic{margin-top:12px;background:var(--soft);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;text-align:start}
+.ic .nl{max-height:180px}
+.ic b{font-size:.95rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){header{padding:20px 0 56px}.card{padding:14px;border-radius:16px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="gh-note" hidden style="position:sticky;top:0;z-index:999;background:#3b3f99;color:#fff;padding:10px 14px;text-align:center;font-family:inherit;font-size:15px">ميزات الذكاء الاصطناعي (التلخيص والترجمة والأسئلة) تشتغل في النسخة الكاملة: <a href="https://claude.ai/artifact/GnbaXE6BMpS4pSFVZpvLWf" target="_blank" rel="noopener" style="color:#ffd76a;font-weight:700">افتح مذاكرتي على Claude</a></div>
+<script>if(!window.claude)document.getElementById("gh-note").hidden=false;</script>
+
+<header><div class="w">
+<div class="brand"><div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg></div><h1>مذاكرتي</h1></div>
+<div class="m">ألصق درسك أو ارفع ملفه، وتحصل على ملخص بالعربي وأهم المصطلحات بالإنجليزي مع ترجمتها، وتقدر تعدّل الملخص بملاحظاتك.</div>
+</div></header>
+<main class="w">
+<div id="hm">
+<div class="card"><h2 style="margin-bottom:10px">موادي</h2><div class="addsub"><input id="sn" placeholder="اسم المادة الجديدة، مثلا: شبكات"><button id="sa">أضف مادة</button></div></div>
+<div id="sl" class="grid"></div>
+</div>
+<div id="mn" hidden>
+<div class="card">
+<div class="top"><button class="ghost" id="bk">→ المواد</button><h2 id="sh"></h2></div>
+<div class="bar">
+<button class="ghost" id="sc">مشاركة المادة</button>
+<button class="ghost" id="sd">حفظ المادة كملف</button>
+<span class="sp"></span>
+<button class="ghost" id="ha">إخفاء الكل</button>
+</div>
+<textarea id="sx" rows="8" hidden readonly style="margin-top:10px"></textarea>
+<div id="sp" hidden style="margin-top:12px"><div class="row"><button id="sf">إرسال كملف</button><button id="sk">إرسال كرابط</button></div><input id="sl2" readonly hidden dir="ltr" style="margin-top:10px"><div class="m" id="sm"></div></div>
+</div>
+<div class="card">
+<h2 style="margin-bottom:10px">درس جديد</h2>
+<input id="ti" placeholder="عنوان الدرس">
+<div class="drop" id="dz">
+<textarea id="tx" rows="6" placeholder="ألصق نص الدرس هنا (عربي أو إنجليزي)، أو اسحب الملف وأفلته هنا" style="background:var(--card)"></textarea>
+<div class="row" style="justify-content:center"><label class="b2">ارفع ملف (PDF / Word / PowerPoint / txt)<input type="file" id="fl" accept=".pdf,.docx,.pptx,.txt,.md" hidden></label><button id="add">أضف ولخّص</button></div>
+<div class="m" id="st" style="margin-top:6px"></div>
+</div>
+<div class="ic"><b>تعليماتك للتلخيص <span class="m">(اختياري)</span></b><div class="nl" id="pl"></div><div class="chips" id="pc"></div><form class="nf" id="pf"><textarea id="pt" rows="1" placeholder="مثلا: لا تلخص الجداول، أو بدون تعريفات"></textarea><button>أضف</button></form></div>
+<div class="m" style="margin-top:8px">يدعم PDF وWord (docx) وPowerPoint (pptx). ملفات doc وppt القديمة احفظها كـ docx أو pptx أولا. الدروس تنحفظ في متصفحك فقط.</div>
+</div>
+<div class="tabs"><button id="t1" class="on">دروسي</button><button id="t2">المصطلحات كلها</button></div>
+<div id="ls"></div>
+<div id="tm" hidden><div class="card"><input id="q" placeholder="ابحث عن مصطلح بالإنجليزي أو العربي"><div id="tt"></div></div></div>
+</div>
+</main>
+<script>
+{
+const KEY="lessons-v1",$=id=>document.getElementById(id);
+let L=[];try{L=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){L=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const PROMPT="You are a study assistant for an Arabic-speaking university student. Read the lesson below (English or Arabic). Return ONLY a JSON object with: summary (array of 2-5 sections in lesson order, each {title: short Arabic heading, points: array where each entry is either a string or {text, sub:[strings]}}), terms (array of at most 10 objects {en: a key term exactly as written in the lesson, ar: its Arabic translation, note: the definition exactly as the lesson gives it, shortened and in Arabic, or an empty string if the lesson does not define it}), questions (array of 3 Arabic review questions whose answers are stated in the lesson). Be faithful and concise: use the wording and terms of the lesson, add no outside information, examples or explanations of your own, and keep each point short (a few words to one sentence). Accuracy of facts and definitions is the top priority: if unsure, stay close to the lesson wording rather than rephrase. Write simple correct Arabic and keep technical terms in English as they appear in the lesson. Formatting rules: any list or enumeration in the lesson (for example simplex, half-duplex, full-duplex) must become separate entries in points, one item per entry in the form 'Term: short explanation', with extra details of an item in its sub array; never join several items into one string with commas, dashes or slashes. When several items share the same word or prefix (for example Application WWW, Application video, Application remote login), put the shared name once as the section title or as a parent point (Applications) and list only the distinguishing part of each item (WWW, Video, Remote login) beneath it; never repeat the shared word before each item. Apply the same rule to any group such as data representation (Text, Audio, Image, Video): the group name is the title and each item is listed once under it. Use only information from the lesson. Each section may also have view: 'list' (the default), 'tree' or 'map'. Use 'list' unless the student's notes ask for a tree, mind map, map or diagram; then set view to 'tree' or 'map' on the sections they name (all sections if they name none) and make those points hierarchical: main branches as points, their details in sub, where a sub entry may itself be {text, sub} for deeper levels; keep node text short (a few words).";
+// standing notes the student wrote in the notes chat; applied on every re-summary and quiz
+const activeNotes=l=>(l.notes||[]).filter(n=>n.r=="u"&&!n.x).map(n=>n.t);
+const notesBlock=l=>{const n=activeNotes(l);return n.length?"\n\nThe student wrote these notes about what is required. Apply ALL of them strictly: anything a note says is deleted, removed, not included or not required (a slide, a page, a topic, or anything related to something) must not appear at all; follow any other instruction in them (format requests too, such as no definitions, no tables, or a tree or mind map), using only the lesson.\n"+n.map((t,i)=>(i+1)+". "+t).join("\n"):""};
+function table(rows,en){const w=el("div","tw"),t=el("table"),h=el("tr");["English","العربي",en?"Explanation":"الشرح"].forEach(x=>h.append(el("th","",x)));t.append(h);
+rows.forEach(m=>{const r=el("tr");[m.en,m.ar,m.note].forEach((x,j)=>{const d=el("td","",x||"");if(j==0)d.dir="ltr";r.append(d)});t.append(r)});w.append(t);return w}
+function pts(items){const u=el("ul");(items||[]).forEach(p=>{if(typeof p=="string"){u.append(el("li","",p))}else if(p&&p.text){const li=el("li","",p.text);if(p.sub&&p.sub.length)li.append(pts(p.sub));u.append(li)}});return u}
+// a section drawn as a tree or a top-down mind map: the title is the root, points are branches
+function nodes(items){const u=el("ul");(items||[]).forEach(p=>{const t=typeof p=="string"?p:p&&p.text;if(!t)return;const li=el("li");li.append(el("span","nd",t));if(p.sub&&p.sub.length)li.append(nodes(p.sub));u.append(li)});return u}
+function diagram(s,v){const w=el("div",v),u=el("ul"),li=el("li");li.append(el("span","nd root",s.title||"…"),nodes(s.points));u.append(li);w.append(u);return w}
+function show(o,r,en){o.replaceChildren();o.dir=en?"ltr":"rtl";const T=en?["Summary","Key terms","Review questions"]:["الملخص","أهم المصطلحات","أسئلة مراجعة"];
+o.append(el("h3","",T[0]));
+r.summary.forEach(s=>{if(typeof s=="string"){o.append(pts([s]));return}
+if(s.view=="tree"||s.view=="map"){o.append(diagram(s,s.view));return}
+o.append(el("h4","",s.title||""),pts(s.points))});
+if(r.terms&&r.terms.length)o.append(el("h3","",T[1]),table(r.terms,en));
+if(r.questions&&r.questions.length){const q=el("ol");r.questions.forEach(s=>q.append(el("li","",String(s))));o.append(el("h3","",T[2]),q)}}
+function toText(l){const en=l.lang=="en"&&!!l.en,r=en?l.en:l.r;
+const T=en?["Summary","Key terms","Review questions"]:["الملخص","أهم المصطلحات","أسئلة مراجعة"];
+const ps=(a,d)=>(a||[]).map(p=>typeof p=="string"?"  ".repeat(d)+"- "+p:"  ".repeat(d)+"- "+p.text+(p.sub&&p.sub.length?"\n"+ps(p.sub,d+1):"")).join("\n");
+let t=l.title+"\n\n"+T[0]+"\n";
+r.summary.forEach(s=>{t+=typeof s=="string"?"- "+s+"\n":"\n"+(s.title||"")+"\n"+ps(s.points,1)+"\n"});
+t+="\n"+T[1]+"\n"+(r.terms||[]).map(m=>"- "+m.en+" = "+m.ar+(m.note?" : "+m.note:"")).join("\n")+"\n";
+if(r.questions&&r.questions.length)t+="\n"+T[2]+"\n"+r.questions.map((q,i)=>(i+1)+". "+q).join("\n")+"\n";
+return t}
+async function sv(l,b){const d=window.claude?await claude.use("downloads"):null;
+if(!d){b.textContent="الحفظ غير متاح هنا";return}
+try{await d.save({filename:(l.title.replace(/[^\w\u0600-\u06FF -]/g,"").trim()||"lesson")+".txt",data:toText(l)});b.textContent="تم الحفظ ✓"}
+catch(e){if(!e||e.code!="declined")b.textContent="ما قدرت أحفظ"}}
+const TPROMPT="Translate this study summary JSON into clear, natural English. Return ONLY JSON with the same structure and keys. Translate every title, point, sub-point, question and each term note into English. Keep each term en and ar values exactly unchanged. Do not add or remove any information.";
+async function tran(l,b){
+if(l.lang=="en"){l.lang="ar";save();render();return}
+if(l.en){l.lang="en";save();render();return}
+b.disabled=true;b.textContent="Translating…";
+try{const s=window.claude?await claude.use("sample"):null;
+if(!s){b.disabled=false;b.textContent="غير متاح هنا";return}
+const r=await s.json(TPROMPT+"\n\n"+JSON.stringify(l.r));
+if(!r||!Array.isArray(r.summary))throw 0;
+l.en=r;l.lang="en";save();render()}
+catch(e){b.disabled=false;b.textContent="فشلت الترجمة، جرّب مرة ثانية"}}
+const QPROMPT="Create an interactive quiz in Arabic from the lesson below. Return ONLY JSON: {questions:[...]} with 8 questions, about half true/false and half multiple choice, mixed together in lesson order. Each question: {type:'tf' or 'mc', q: the question or statement in simple Arabic (keep technical terms in English as they appear in the lesson), options: for mc exactly 4 short options (one correct, the wrong ones plausible and taken from other concepts in the lesson), answer: for tf true or false, for mc the index 0-3 of the correct option, why: one short Arabic sentence explaining the answer from the lesson}. For false statements, change one fact of a true statement from the lesson. Use only information from the lesson and be accurate.";
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+async function quiz(l,b,h){h.qb=b;
+if(h.firstChild){h.replaceChildren();return}
+let Q=l.qz;
+if(!Q){b.disabled=true;b.textContent="جاري تجهيز الأسئلة…";
+try{const s=window.claude?await claude.use("sample"):null;
+if(!s){b.textContent="غير متاح هنا";b.disabled=false;return}
+const r=await s.json(QPROMPT+notesBlock(l)+"\n\nLesson:\n"+l.text.slice(0,30000));
+Q=((r&&r.questions)||[]).filter(x=>x&&x.q&&(x.type=="tf"||(x.type=="mc"&&Array.isArray(x.options)&&x.options.length>1)));
+if(Q.length<3)throw 0;l.qz=Q;save()}
+catch(e){b.textContent=e&&e.code=="not_granted"?"ما انقبل الإذن، جرّب مرة ثانية":"صار خطأ، جرّب مرة ثانية";b.disabled=false;return}
+b.disabled=false;b.textContent="اختبرني"}
+play(l,Q,h)}
+function play(l,Q,h,full){full=full||Q;
+const qs=Q.map(x=>{if(x.type!="mc")return x;const o=x.options.map((t,i)=>({t,c:i==x.answer}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{...x,o}});
+let i=0,sc=0,st=0;const bad=[],card=el("div","qb");h.replaceChildren(card);
+function end(){const p=Math.round(sc/qs.length*100);
+card.append(el("h2","",(p==100?"🏆":p>=70?"🎉":p>=40?"💪":"📚")+" "+sc+" من "+qs.length),el("div","m",p==100?"علامة كاملة! أنت جاهز":p>=70?"ممتاز، شوي مراجعة وتخلص":p>=40?"بداية حلوة، راجع الأخطاء":"عادي، راجع الدرس وجرّب مرة ثانية"));
+const r=el("div","row");r.style.marginTop="12px";
+if(bad.length){const a=el("button","","أعد الأسئلة الغلط");a.onclick=()=>play(l,bad,h,full);r.append(a)}
+const n=el("button","ghost","أعد الاختبار");n.onclick=()=>play(l,full,h,full);
+const w=el("button","ghost","أسئلة جديدة");w.onclick=()=>{l.qz=null;save();h.replaceChildren();quiz(l,h.qb,h)};
+const z=el("button","ghost","إغلاق");z.onclick=()=>h.replaceChildren();
+r.append(n,w,z);card.append(r)}
+function next(){card.replaceChildren();if(i>=qs.length)return end();
+const x=qs[i],pb=el("div","pb"),f=el("i");f.style.width=(i/qs.length*100)+"%";pb.append(f);
+card.append(pb,el("div","m","السؤال "+(i+1)+" من "+qs.length+(st>1?"  🔥 "+st+" متتالية":"")),el("h2","",x.q));
+const tf=x.answer===true||x.answer=="true",opts=x.type=="tf"?[{t:"صح",c:tf},{t:"غلط",c:!tf}]:x.o,fb=el("div"),nb=el("button","","التالي ←"),og=el("div");nb.hidden=true;nb.onclick=()=>{i++;next()};
+const bs=opts.map(o=>{const b=el("button","opt",o.t);b.onclick=()=>{bs.forEach(y=>y.disabled=true);
+if(o.c){sc++;st++}else{st=0;bad.push(x);bs[opts.findIndex(z=>z.c)].classList.add("ok")}
+b.classList.add(o.c?"ok":"no");
+fb.replaceChildren(el("div","fb",(o.c?pick(["🎉 ممتاز!","💪 صح عليك!","🔥 كفو!"]):pick(["😅 قريب!","🤔 مو هذي!","📌 انتبه لها"]))+(x.why?" "+x.why:"")));
+nb.hidden=false;nb.textContent=i==qs.length-1?"النتيجة":"التالي ←"};return b});
+og.append(...bs);card.append(og,fb,nb)}
+next()}
+async function run(l){if(l.sb)return;
+l.sb=1;delete l.serr;render();
+try{const s=window.claude?await claude.use("sample"):null;
+if(!s){l.serr="التلخيص يشتغل فقط من رابط Claude وأنت مسجل دخول.";return}
+const r=await s.json(PROMPT+notesBlock(l)+"\n\nLesson:\n"+l.text.slice(0,30000));
+if(!r||!Array.isArray(r.summary))throw 0;
+if(l.r)pushHist(l);l.r=r;l.en=null;l.lang="ar";l.qz=null}
+catch(e){l.serr=e&&e.code=="not_granted"?"ما انقبل الإذن. جرّب مرة ثانية ووافق عليه.":e&&e.code=="rate_limited"?"طلبات كثيرة، انتظر شوي.":"صار خطأ في التلخيص، جرّب مرة ثانية."}
+finally{delete l.sb;save();render()}}
+const dots=()=>{const s=el("span","dots");s.append(el("i"),el("i"),el("i"));return s};
+
+/* ---------- chat under each summary ---------- */
+const NPROMPT="You edit a study summary for an Arabic-speaking university student. You get: the lesson text (slides are marked 'Slide N:' and pages 'Page N:'), the current summary JSON, the student's earlier notes (already applied), and a NEW note from the student. Apply the NEW note to the summary. Rules: if the note says a slide, page, chapter or topic is deleted, removed, cancelled, not included or not required, remove every point, sub-point, term and question that comes from it (find it in the lesson text). If it says to remove anything related to some subject, remove all points, terms and questions related to that subject, including indirect ones. If it asks to add, expand, shorten or rephrase, use only information from the lesson, in the same style (short points, simple Arabic, technical terms in English as in the lesson). Remove a section whose points all got removed. Keep everything else exactly as it is, word for word, in the same order and structure. Never bring back content an earlier note removed. If the note is a question, not an instruction, answer it briefly from the lesson in reply and keep the summary unchanged. If you cannot find what the note refers to, change nothing and say so in reply. Return ONLY JSON: {reply: one or two short sentences in simple Arabic telling the student exactly what you changed (for example how many points or terms you removed and from which section), changed: true or false, summary, terms, questions} where summary, terms and questions use exactly the format of the current summary. Notes can also change the format, for example: no definitions (drop definitions from the points and leave every term note empty), no tables (leave out anything that comes from tables in the lesson), shorter, or show a section as a tree or mind map. Each section may also have view: 'list' (the default), 'tree' or 'map'. Use 'list' unless the student's notes ask for a tree, mind map, map or diagram; then set view to 'tree' or 'map' on the sections they name (all sections if they name none) and make those points hierarchical: main branches as points, their details in sub, where a sub entry may itself be {text, sub} for deeper levels; keep node text short (a few words). Keep the view of sections the note does not mention.";
+const pushHist=l=>{(l.hist=l.hist||[]).push({r:l.r,n:(l.notes||[]).length});if(l.hist.length>15)l.hist.shift()};
+const CHIPS=["سوّ القسم الأول كشجرة","اعرض الملخص كخريطة ذهنية","بدون تعريفات","شيل الجداول","سلايد 3 محذوف"];
+function chatBox(list,ta,chips,onSend,label){const f=el("form","nf"),send=el("button","",label||"إرسال"),c=el("div","chips");
+chips.forEach(x=>{const b=el("button","",x);b.type="button";b.onclick=()=>{ta.value=x;ta.focus();ta.dispatchEvent(new Event("input"))};c.append(b)});
+const grow=()=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,140)+"px"};
+ta.rows=1;ta.addEventListener("input",grow);
+ta.onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();f.requestSubmit()}};
+f.onsubmit=e=>{e.preventDefault();const t=ta.value.trim();if(t)onSend(t)};
+f.append(ta,send);requestAnimationFrame(()=>{list.scrollTop=list.scrollHeight;grow()});return{f,c,send}}
+function bubbles(list,N){N.forEach(n=>{const b=el("div","bb "+(n.r=="u"?"u":"a")+(n.err?" err":"")+(n.x?" x":""),n.t);if(n.x)b.title="تم التراجع عنها";list.append(b)})}
+function notesUI(l){const w=el("div","nt"),hd=el("div","hd"),list=el("div","nl"),ta=el("textarea"),ft=el("div","ft");
+const cnt=activeNotes(l).length;
+hd.append(el("b","","اكتب لي وش تبي يتغير"));if(cnt)hd.append(el("span","pill n",cnt+" تعليمة مطبّقة"));
+w.append(hd);
+const N=l.notes||[];
+if(!N.length)list.append(el("div","bb a","أي شيء تبيه في الملخص اكتبه هنا: احذف سلايد، شيل الجداول، بدون تعريفات، أو سوّ قسم كشجرة أو خريطة ذهنية. وتقدر تسألني عن الدرس بعد."));
+bubbles(list,N);
+const busy=l.busy||l.sb;
+if(busy){const d=el("div","bb a");d.append(dots()," ",l.sb?"جاري التلخيص…":"جاري تعديل الملخص…");list.append(d)}
+ta.id="nt-"+l.at;ta.placeholder=l.r?"اكتب رسالتك… مثلا: سوّ خصائص الـ morality كشجرة":"اكتب تعليماتك قبل التلخيص…";ta.value=l.draft||"";
+ta.addEventListener("input",()=>{l.draft=ta.value});
+const cb=chatBox(list,ta,l.r?CHIPS:CHIPS.slice(2),t=>{if(!l.busy&&!l.sb)note(l,t)});
+if(busy){cb.send.disabled=true;ta.disabled=true}
+const und=el("button","","تراجع عن آخر تعديل");und.type="button";und.disabled=!(l.hist&&l.hist.length)||!!busy;
+und.onclick=()=>{const h=l.hist.pop();l.r=h.r;l.en=null;l.lang="ar";l.qz=null;
+(l.notes||[]).slice(h.n).forEach(n=>{if(n.r=="u")n.x=1});l.notes.push({r:"a",t:"رجّعت الملخص مثل ما كان قبل آخر تعديل."});save();render()};
+const clr=el("button","","مسح المحادثة");clr.type="button";clr.disabled=!N.length||!!busy;
+clr.onclick=()=>{if(!clr.dataset.k){clr.dataset.k=1;clr.textContent="متأكد؟ الملخص الحالي يبقى كما هو";return}l.notes=[];l.hist=[];save();render()};
+ft.append(und,clr);
+w.append(list,cb.c,cb.f,ft);
+return w}
+async function note(l,t){
+const s=window.claude?await claude.use("sample"):null;
+(l.notes=l.notes||[]).push({r:"u",t,at:Date.now()});l.draft="";
+if(!s){l.notes.push({r:"a",t:"تعديل الملخص يشتغل فقط من رابط Claude وأنت مسجل دخول. رسالتك انحفظت وتنطبق لما تلخّص الدرس.",err:1});save();render();return}
+if(!l.r){l.notes.push({r:"a",t:"تمام ✓ أطبّقها لما تضغط «لخّص»."});save();render();return}
+l.busy=1;save();render();
+const prev=activeNotes(l).slice(0,-1);
+try{const r=await s.json(NPROMPT+"\n\nEarlier notes:\n"+(prev.length?prev.map((x,i)=>(i+1)+". "+x).join("\n"):"(none)")+"\n\nNEW note:\n"+t+"\n\nCurrent summary JSON:\n"+JSON.stringify(l.r)+"\n\nLesson:\n"+l.text.slice(0,30000));
+if(!r||!Array.isArray(r.summary))throw 0;
+const reply=String(r.reply||"تم ✓");
+if(r.changed!==false){pushHist(l);l.hist[l.hist.length-1].n=l.notes.length-1;l.r={summary:r.summary,terms:Array.isArray(r.terms)?r.terms:[],questions:Array.isArray(r.questions)?r.questions:[]};l.en=null;l.lang="ar";l.qz=null}
+l.notes.push({r:"a",t:reply})}
+catch(e){l.notes[l.notes.length-1].x=1;l.notes.push({r:"a",err:1,t:e&&e.code=="not_granted"?"ما انقبل الإذن. أرسل الرسالة مرة ثانية ووافق عليه.":e&&e.code=="rate_limited"?"طلبات كثيرة، انتظر شوي وأرسلها مرة ثانية.":"صار خطأ وما تعدّل الملخص. أرسل الرسالة مرة ثانية."});l.draft=t}
+finally{delete l.busy;save();render()}}
+
+function render(){const box=$("ls");box.replaceChildren();
+if(!L.some(l=>l.sub===cur)){const c=el("div","card empty");c.append(el("h2","","ما أضفت دروس بعد"),el("div","m","ألصق أول درس فوق أو ارفع ملفه."));box.append(c)}
+L.forEach((l,i)=>{if(l.sub!==cur)return;
+const c=el("div","card"),o=el("div","sum"),lh=el("div","lh"),tt=el("div","t");
+tt.append(el("h2","",l.title),el("div","m",l.text.length.toLocaleString("ar")+" حرف"+(l.text.length>30000?" (يُلخَّص أول 30000 حرف فقط)":"")));
+lh.append(tt);
+if(l.r){const en=l.lang=="en"&&!!l.en;show(o,en?l.en:l.r,en)}
+if(l.sb&&!l.r){const d=el("div","m");d.append(dots()," جاري التلخيص…");o.append(d)}
+if(l.serr)o.prepend(el("div","fb",l.serr));
+const isH=hid.has(l.at);
+// main actions in one tidy row; the rest behind the three-dots menu
+const bar=el("div","bar"),qh=el("div");
+const b=el("button","",l.sb?"جاري التلخيص…":l.r?"أعد التلخيص":"لخّص");b.disabled=!!l.sb||!!l.busy;b.onclick=()=>run(l);
+if(!l.r)bar.append(b);
+if(l.r){const qz=el("button","","اختبرني");qz.onclick=()=>quiz(l,qz,qh);bar.append(qz);
+const tb=el("button","ghost",l.lang=="en"?"عرض بالعربي":"English");tb.onclick=()=>tran(l,tb);bar.append(tb)}
+bar.append(el("span","sp"));
+const hb=el("button","ghost",isH?"إظهار":"إخفاء");hb.onclick=()=>{hid.has(l.at)?hid.delete(l.at):hid.add(l.at);render()};bar.append(hb);
+const mo=el("details","more"),sm=el("summary","dots3"),menu=el("div","menu");sm.title="المزيد";sm.setAttribute("aria-label","المزيد");
+sm.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+mo.append(sm,menu);
+if(l.r){menu.append(b);const sb=el("button","","حفظ كملف");sb.onclick=()=>sv(l,sb);menu.append(sb)}
+if(S.length>1){const sel=el("select");sel.append(new Option("نقل إلى مادة ثانية…",""));S.filter(x=>x!==cur).forEach(x=>sel.append(new Option(x,x)));sel.onchange=()=>{if(sel.value){l.sub=sel.value;save();render()}};menu.append(sel)}
+const d=el("button","warn","حذف الدرس");d.onclick=()=>{if(d.dataset.k){L.splice(i,1);save();render()}else{d.dataset.k=1;d.textContent="اضغط مرة ثانية للتأكيد"}};menu.append(d);
+bar.append(mo);
+const body=el("div","lb");body.hidden=isH;
+if(o.firstChild)body.append(o);body.append(notesUI(l));
+c.append(lh,bar,qh,body);box.append(c)});terms()}
+document.addEventListener("click",e=>{document.querySelectorAll("details.more[open]").forEach(d=>{if(!d.contains(e.target))d.open=false})});
+function terms(){const m=new Map();L.filter(l=>l.sub===cur).forEach(l=>l.r&&(l.r.terms||[]).forEach(x=>{const k=String(x.en||"").toLowerCase();if(k&&!m.has(k))m.set(k,x)}));
+const q=$("q").value.trim().toLowerCase();
+const rows=[...m.values()].filter(x=>!q||(x.en+" "+x.ar).toLowerCase().includes(q));
+$("tt").replaceChildren(rows.length?table(rows):el("div","m","ما فيه مصطلحات بعد. لخّص درس أولا."))}
+// instructions typed before the lesson is added: they become the lesson's first chat messages
+let pend=[];try{pend=JSON.parse(localStorage.getItem("pend-v1")||"[]")}catch(e){pend=[]}
+const saveP=()=>{try{localStorage.setItem("pend-v1",JSON.stringify(pend))}catch(e){}};
+function pendUI(){const list=$("pl");list.replaceChildren();list.hidden=!pend.length;
+pend.forEach((t,k)=>{const b=el("div","bb u",t+"  ✕");b.title="اضغط للحذف";b.style.cursor="pointer";b.onclick=()=>{pend.splice(k,1);saveP();pendUI()};list.append(b)});list.scrollTop=list.scrollHeight}
+{const ta=$("pt"),list=$("pl"),pc=["لا تلخص الجداول","بدون تعريفات","سلايد 3 محذوف","سوّ الملخص كخريطة ذهنية"];
+const grow=()=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,140)+"px"};ta.addEventListener("input",grow);
+pc.forEach(x=>{const b=el("button","",x);b.type="button";b.onclick=()=>{ta.value=x;ta.focus();grow()};$("pc").append(b)});
+ta.onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("pf").requestSubmit()}};
+$("pf").onsubmit=e=>{e.preventDefault();const t=ta.value.trim();if(!t)return;pend.push(t);saveP();ta.value="";grow();pendUI()};
+pendUI()}
+$("add").onclick=()=>{const t=$("tx").value.trim();if(!t){$("st").textContent="ألصق نص الدرس أو ارفع ملف أولا.";return}
+const pt=$("pt").value.trim();if(pt){pend.push(pt);$("pt").value=""}
+const l={title:$("ti").value.trim()||"درس بدون عنوان",text:t,at:Date.now(),sub:cur,notes:pend.map(x=>({r:"u",t:x,at:Date.now()}))};
+L.unshift(l);pend=[];saveP();pendUI();save();$("ti").value=$("tx").value="";$("st").textContent="";render();run(l)};
+const CDN="https://cdnjs.cloudflare.com/ajax/libs/",libs={};
+function lib(u){return libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=CDN+u;s.onload=ok;s.onerror=()=>{delete libs[u];no(new Error("load"))};document.head.append(s)}))}
+const buf=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsArrayBuffer(f)});
+async function readFile(f){const n=f.name.toLowerCase();
+if(n.endsWith(".pdf")){await lib("pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+"pdf.js/3.11.174/pdf.worker.min.js";
+const d=await pdfjsLib.getDocument({data:await buf(f)}).promise;let t="";
+for(let p=1;p<=d.numPages;p++){const c=await(await d.getPage(p)).getTextContent();t+="Page "+p+":\n"+c.items.map(i=>i.str).join(" ")+"\n\n"}return t}
+if(n.endsWith(".docx")){await lib("mammoth/1.6.0/mammoth.browser.min.js");return (await mammoth.extractRawText({arrayBuffer:await buf(f)})).value}
+if(n.endsWith(".pptx")){await lib("jszip/3.10.1/jszip.min.js");const z=await JSZip.loadAsync(await buf(f));
+const num=k=>parseInt(k.match(/\d+/g).pop());
+const names=Object.keys(z.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>num(a)-num(b));
+let t="";for(const k of names){const doc=new DOMParser().parseFromString(await z.file(k).async("string"),"application/xml");
+t+="Slide "+num(k)+":\n"+[...doc.getElementsByTagName("a:p")].map(p=>[...p.getElementsByTagName("a:t")].map(e=>e.textContent).join("")).filter(Boolean).join("\n")+"\n\n"}return t}
+return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsText(f)})}
+async function takeFile(f){if(!f)return;const st=$("st");st.textContent="جاري قراءة الملف…";
+try{const t=(await readFile(f)).trim();
+if(t.replace(/(Page|Slide) \d+:/g,"").trim().length<20){st.textContent="ما لقيت نص في الملف. إذا هو PDF ممسوح ضوئيا (صور) تحتاج نسخة نصية.";return}
+$("tx").value=t;if(!$("ti").value)$("ti").value=f.name.replace(/\.\w+$/,"");st.textContent="تمت القراءة ("+t.length+" حرف). اضغط «أضف الدرس»."}
+catch(x){st.textContent="ما قدرت أقرأ الملف. جرّب ملف ثاني أو الصق النص."}}
+$("fl").onchange=async e=>{await takeFile(e.target.files[0]);e.target.value=""};
+const dz=$("dz");dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("on")});dz.addEventListener("dragleave",()=>dz.classList.remove("on"));
+dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("on");const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)takeFile(f)});
+$("q").oninput=terms;
+function tab(n){$("ls").hidden=n!=1;$("tm").hidden=n!=2;$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2)}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+let cur=null,S=[];try{S=JSON.parse(localStorage.getItem("subs-v1")||"[]")}catch(e){S=[]}
+const saveS=()=>{try{localStorage.setItem("subs-v1",JSON.stringify(S))}catch(e){}};
+if(L.some(l=>l.sub==null)){L.forEach(l=>{if(l.sub==null)l.sub="عام"});if(!S.includes("عام"))S.push("عام");save();saveS()}
+// a summary edit that was cut off by a reload is not running any more
+L.forEach(l=>{delete l.sb;if(l.busy){delete l.busy;(l.notes||[]).push({r:"a",err:1,t:"انقطع التعديل قبل ما يخلص. أرسل الملاحظة مرة ثانية."})}});
+function home(){cur=null;$("hm").hidden=false;$("mn").hidden=true;const b=$("sl");b.replaceChildren();
+if(!S.length){const c=el("div","card empty");c.style.gridColumn="1/-1";c.append(el("h2","","ابدأ بأول مادة"),el("div","m","اكتب اسم المادة فوق، وبعدها افتحها وأضف دروسك."));b.append(c)}
+S.forEach(n=>{const c=el("div","card sub"),ls=L.filter(l=>l.sub===n),k=ls.length,dn=ls.filter(l=>l.r).length,d=el("button","warn","حذف المادة"),r=el("div","bar");
+c.onclick=e=>{if(!e.target.closest("button"))openS(n)};
+const o=el("button","","فتح");o.onclick=()=>openS(n);
+d.onclick=()=>{if(d.dataset.k){L=L.filter(l=>l.sub!==n);S=S.filter(x=>x!==n);save();saveS();home()}else{d.dataset.k=1;d.textContent="سيحذف كل دروسها. اضغط للتأكيد"}};
+r.append(o,el("span","sp"),d);c.append(el("div","ic",n.trim().charAt(0)||"م"),el("h2","",n),el("div","m",k+" درس"+(k?" · "+dn+" ملخّص":"")),r);b.append(c)})}
+function openS(n){cur=n;$("hm").hidden=true;$("mn").hidden=false;$("sh").textContent=n;$("ha").textContent="إخفاء الكل";$("sp").hidden=true;tab(1);render();scrollTo(0,0)}
+$("sa").onclick=()=>{const n=$("sn").value.trim();if(!n||S.includes(n))return;S.push(n);saveS();$("sn").value="";home()};
+$("sn").onkeydown=e=>{if(e.key=="Enter")$("sa").click()};
+$("bk").onclick=home;
+$("sd").onclick=async()=>{const b=$("sd"),d=window.claude?await claude.use("downloads"):null,ls=L.filter(l=>l.sub===cur&&l.r);
+if(!d||!ls.length){b.textContent=d?"لخّص درس واحد على الأقل أولا":"الحفظ غير متاح هنا";return}
+try{await d.save({filename:(cur.replace(/[^\w\u0600-\u06FF -]/g,"").trim()||"subject")+".txt",data:ls.map(toText).join("\n==========\n\n")});b.textContent="تم الحفظ ✓"}
+catch(e){if(!e||e.code!="declined")b.textContent="ما قدرت أحفظ"}};
+const hid=new Set();
+const VIEW="https://stirring-beijinho-1eb1ea.netlify.app/";
+function b64(u){let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+async function pack(o){const u=new TextEncoder().encode(JSON.stringify(o));
+if(window.CompressionStream){const s=new Blob([u]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "z"+b64(new Uint8Array(await new Response(s).arrayBuffer()))}
+return "u"+b64(u)}
+$("sc").onclick=()=>{$("sp").hidden=!$("sp").hidden};
+$("sf").onclick=()=>{$("sd").click();$("sm").textContent="احفظ الملف ثم أرسله بالواتساب أو الإيميل."};
+$("sk").onclick=async()=>{const m=$("sm"),i=$("sl2"),ls=L.filter(l=>l.sub===cur&&l.r);
+if(!ls.length){m.textContent="لخّص درس واحد على الأقل أولا";return}
+if(!VIEW){m.textContent="رابط العرض غير مفعّل بعد. أرسل كملف حاليا.";return}
+m.textContent="جاري تجهيز الرابط…";
+try{const h=await pack({n:cur,l:ls.map(l=>({t:l.title,r:l.r,e:l.en||null}))});
+const u=VIEW+"#"+h;i.hidden=false;i.value=u;i.select();
+const w=u.length>6000?"الرابط طويل وقد لا يفتح في بعض التطبيقات، الأفضل ترسل ملف. ":"";
+try{await navigator.clipboard.writeText(u);m.textContent=w+"تم نسخ الرابط ✓"}catch(e){m.textContent=w+"انسخ الرابط من المربع."}}
+catch(e){m.textContent="ما قدرت أجهز الرابط."}};
+$("ha").onclick=()=>{const ls=L.filter(l=>l.sub===cur),all=ls.length>0&&ls.every(l=>hid.has(l.at));ls.forEach(l=>all?hid.delete(l.at):hid.add(l.at));$("ha").textContent=all?"إخفاء الكل":"إظهار الكل";render()};
+home();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

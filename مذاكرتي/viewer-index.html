@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مادة مشتركة</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f2328;--mut:#5f6670;--ac:#0f6b5c;--acb:#e3f1ee;--bd:#dedbd2}
+@media(prefers-color-scheme:dark){:root{--bg:#15181a;--card:#1e2225;--tx:#e8e6e1;--mut:#a0a6ad;--ac:#5fc4b0;--acb:#1c3430;--bd:#33393d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 Tahoma,"Segoe UI",system-ui,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2rem 0}h2{font-size:1.15rem;margin:0 0 .3rem}h3{font-size:1rem;color:var(--ac);margin:.9rem 0 .2rem}h4{margin:.8rem 0 .1rem;font-size:1rem}
+.m{color:var(--mut)}
+a.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;border-radius:10px;padding:7px 16px;font-size:.92rem;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+button{font:inherit;font-size:.9rem;background:none;color:var(--ac);border:1px solid var(--ac);border-radius:10px;padding:5px 14px;cursor:pointer}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:start;vertical-align:top}th{background:var(--acb)}
+ul,ol{padding-inline-start:22px;margin:.3rem 0}li{margin:.15rem 0}
+</style>
+</head>
+<body>
+<div class="w"><h1 id="h">📁</h1><a class="btn" href="https://claude.ai/artifact/6VXhrXPkXF32TJjYPTKEfu" target="_blank" rel="noopener">✨ افتح موقع مذاكرتي واستخدمه</a><div id="o" class="m">جاري التحميل…</div></div>
+<script>
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function unpack(h){const k=h[0],u=unb64(h.slice(1));
+if(k=="z"){const s=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return JSON.parse(await new Response(s).text())}
+return JSON.parse(new TextDecoder().decode(u))}
+function pts(items){const u=el("ul");(items||[]).forEach(p=>{if(typeof p=="string"){u.append(el("li","",p))}else if(p&&p.text){const li=el("li","",p.text);if(p.sub&&p.sub.length)li.append(pts(p.sub));u.append(li)}});return u}
+function table(rows,en){const w=el("div","tw"),t=el("table"),h=el("tr");["English","العربي",en?"Explanation":"الشرح"].forEach(x=>h.append(el("th","",x)));t.append(h);
+rows.forEach(m=>{const r=el("tr");[m.en,m.ar,m.note].forEach((x,j)=>{const d=el("td","",x||"");if(j==0)d.dir="ltr";r.append(d)});t.append(r)});w.append(t);return w}
+function show(o,r,en){o.replaceChildren();o.dir=en?"ltr":"rtl";const T=en?["Summary","Key terms","Review questions"]:["الملخص","أهم المصطلحات","أسئلة مراجعة"];
+o.append(el("h3","",T[0]));
+r.summary.forEach(s=>{if(typeof s=="string"){o.append(pts([s]));return}o.append(el("h4","",s.title||""),pts(s.points))});
+o.append(el("h3","",T[1]),table(r.terms||[],en));
+if(r.questions&&r.questions.length){const q=el("ol");r.questions.forEach(s=>q.append(el("li","",String(s))));o.append(el("h3","",T[2]),q)}}
+(async()=>{const h=location.hash.slice(1),o=$("o");
+if(!h){o.textContent="الرابط ناقص. اطلب من صاحبه يرسله مرة ثانية.";return}
+try{const d=await unpack(h);$("h").textContent="📁 "+d.n;document.title=d.n;o.replaceChildren();o.className="";
+d.l.forEach(l=>{const c=el("div","card"),b=el("div");c.append(el("h2","",l.t));
+let en=false;const draw=()=>show(b,en&&l.e?l.e:l.r,en&&!!l.e);draw();
+if(l.e){const t=el("button","","English / عربي");t.onclick=()=>{en=!en;draw()};c.append(t)}
+c.append(b);o.append(c)})}
+catch(e){o.textContent="ما قدرت أقرأ الرابط. تأكد إنه نُسخ كامل."}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مذاكرتي: ملخص دروسك ومصطلحاتها</title>
+<meta name="claude:search" content="أداة مذاكرة بالعربية: تلصق نص الدرس فتحصل على ملخص عربي وأهم المصطلحات بالإنجليزي مع ترجمتها وأسئلة مراجعة. فيها قائمة دروس ومعجم مصطلحات قابل للبحث. تشبه تطبيق ملخصات دراسية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f2328;--mut:#5f6670;--ac:#0f6b5c;--acb:#e3f1ee;--bd:#dedbd2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181a;--card:#1e2225;--tx:#e8e6e1;--mut:#a0a6ad;--ac:#5fc4b0;--acb:#1c3430;--bd:#33393d}}
+:root[data-theme="dark"]{--bg:#15181a;--card:#1e2225;--tx:#e8e6e1;--mut:#a0a6ad;--ac:#5fc4b0;--acb:#1c3430;--bd:#33393d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 Tahoma,"Segoe UI",system-ui,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.15rem;margin:0 0 .3rem}h3{font-size:1rem;color:var(--ac);margin:.9rem 0 .2rem}
+.m{color:var(--mut);font-size:.9rem}a{color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+button,.b2{font:inherit;font-size:.92rem;background:var(--ac);color:#fff;border:1px solid var(--ac);border-radius:10px;padding:7px 16px;cursor:pointer}
+button.ghost,.b2{background:none;color:var(--ac)}button:disabled{opacity:.6}
+select{font:inherit;font-size:.92rem;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px}.tabs button{background:var(--card);color:var(--tx);border-color:var(--bd);border-radius:99px}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:start;vertical-align:top}th{background:var(--acb)}
+ul,ol{padding-inline-start:22px;margin:.3rem 0}li{margin:.15rem 0}h4{margin:.8rem 0 .1rem;font-size:1rem}
+.qb{border:2px solid var(--ac);border-radius:14px;padding:14px;margin:10px 0;background:var(--acb)}
+.pb{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:8px}.pb i{display:block;height:100%;background:var(--ac);transition:width .4s}
+button.opt{display:block;width:100%;text-align:start;background:var(--card);color:var(--tx);border:1px solid var(--bd);margin:7px 0;padding:12px 14px;border-radius:12px}
+button.opt:not(:disabled):hover{border-color:var(--ac)}button.opt:disabled{opacity:1}
+button.opt.ok{border:2px solid var(--ac);background:var(--acb);animation:pop .35s}
+button.opt.no{border:2px solid #c0392b;background:rgba(192,57,43,.15);animation:shk .35s}
+.fb{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--bd)}
+@keyframes pop{50%{transform:scale(1.03)}}@keyframes shk{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+@media(prefers-reduced-motion:reduce){button.opt.ok,button.opt.no{animation:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>📚 مذاكرتي</h1>
+<div class="m">ألصق درسك، وتحصل على ملخص بالعربي وأهم المصطلحات بالإنجليزي مع ترجمتها.</div>
+<div id="hm"><div class="card"><h2>موادي</h2><div class="row"><input id="sn" placeholder="اسم المادة الجديدة" style="flex:1;margin:0"><button id="sa">أضف مادة</button></div></div><div id="sl"></div></div>
+<div id="mn" hidden><div class="row" style="margin-top:10px"><button class="ghost" id="bk">← المواد</button><h2 id="sh" style="margin:0"></h2></div><button class="ghost" id="sd" style="margin-top:8px">حفظ المادة كاملة كملف</button> <button class="ghost" id="sc" style="margin-top:8px">مشاركة المادة</button> <button class="ghost" id="ha" style="margin-top:8px">إخفاء الكل</button><textarea id="sx" rows="8" hidden readonly style="margin-top:8px"></textarea><div id="sp" class="card" hidden><div class="row"><button id="sf">📄 إرسال كملف</button><button id="sk">🔗 إرسال كرابط</button></div><input id="sl2" readonly hidden dir="ltr" style="margin-top:8px"><div class="m" id="sm"></div></div>
+<div class="card">
+<input id="ti" placeholder="عنوان الدرس">
+<textarea id="tx" rows="7" placeholder="ألصق نص الدرس هنا (عربي أو إنجليزي)"></textarea>
+<div class="row"><label class="b2">ارفع ملف (PDF / Word / PowerPoint / txt)<input type="file" id="fl" accept=".pdf,.docx,.pptx,.txt,.md" hidden></label><button id="add">أضف الدرس</button><span class="m" id="st"></span></div>
+<div class="m" style="margin-top:8px">يدعم PDF وWord (docx) وPowerPoint (pptx). ملفات doc وppt القديمة احفظها كـ docx أو pptx أولا. الدروس تنحفظ في متصفحك فقط.</div>
+</div>
+<div class="tabs"><button id="t1" class="on">دروسي</button><button id="t2">المصطلحات كلها</button></div>
+<div id="ls"></div>
+<div id="tm" hidden><div class="card"><input id="q" placeholder="ابحث عن مصطلح بالإنجليزي أو العربي"><div id="tt"></div></div></div></div>
+</div>
+<script>
+const KEY="lessons-v1",$=id=>document.getElementById(id);
+let L=[];try{L=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){L=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const PROMPT="You are a study assistant for an Arabic-speaking university student. Read the lesson below (English or Arabic). Return ONLY a JSON object with: summary (array of 2-5 sections in lesson order, each {title: short Arabic heading, points: array where each entry is either a string or {text, sub:[strings]}}), terms (array of at most 10 objects {en: a key term exactly as written in the lesson, ar: its Arabic translation, note: the definition exactly as the lesson gives it, shortened and in Arabic, or an empty string if the lesson does not define it}), questions (array of 3 Arabic review questions whose answers are stated in the lesson). Be faithful and concise: use the wording and terms of the lesson, add no outside information, examples or explanations of your own, and keep each point short (a few words to one sentence). Accuracy of facts and definitions is the top priority: if unsure, stay close to the lesson wording rather than rephrase. Write simple correct Arabic and keep technical terms in English as they appear in the lesson. Formatting rules: any list or enumeration in the lesson (for example simplex, half-duplex, full-duplex) must become separate entries in points, one item per entry in the form 'Term: short explanation', with extra details of an item in its sub array; never join several items into one string with commas, dashes or slashes. When several items share the same word or prefix (for example Application WWW, Application video, Application remote login), put the shared name once as the section title or as a parent point (Applications) and list only the distinguishing part of each item (WWW, Video, Remote login) beneath it; never repeat the shared word before each item. Apply the same rule to any group such as data representation (Text, Audio, Image, Video): the group name is the title and each item is listed once under it. Use only information from the lesson.";
+function table(rows,en){const w=el("div","tw"),t=el("table"),h=el("tr");["English","العربي",en?"Explanation":"الشرح"].forEach(x=>h.append(el("th","",x)));t.append(h);
+rows.forEach(m=>{const r=el("tr");[m.en,m.ar,m.note].forEach((x,j)=>{const d=el("td","",x||"");if(j==0)d.dir="ltr";r.append(d)});t.append(r)});w.append(t);return w}
+function pts(items){const u=el("ul");(items||[]).forEach(p=>{if(typeof p=="string"){u.append(el("li","",p))}else if(p&&p.text){const li=el("li","",p.text);if(p.sub&&p.sub.length)li.append(pts(p.sub));u.append(li)}});return u}
+function show(o,r,en){o.replaceChildren();o.dir=en?"ltr":"rtl";const T=en?["Summary","Key terms","Review questions"]:["الملخص","أهم المصطلحات","أسئلة مراجعة"];
+o.append(el("h3","",T[0]));
+r.summary.forEach(s=>{if(typeof s=="string"){o.append(pts([s]));return}o.append(el("h4","",s.title||""),pts(s.points))});
+o.append(el("h3","",T[1]),table(r.terms||[],en));
+if(r.questions&&r.questions.length){const q=el("ol");r.questions.forEach(s=>q.append(el("li","",String(s))));o.append(el("h3","",T[2]),q)}}
+function toText(l){const en=l.lang=="en"&&!!l.en,r=en?l.en:l.r;
+const T=en?["Summary","Key terms","Review questions"]:["الملخص","أهم المصطلحات","أسئلة مراجعة"];
+const ps=(a,d)=>(a||[]).map(p=>typeof p=="string"?"  ".repeat(d)+"- "+p:"  ".repeat(d)+"- "+p.text+(p.sub&&p.sub.length?"\n"+ps(p.sub,d+1):"")).join("\n");
+let t=l.title+"\n\n"+T[0]+"\n";
+r.summary.forEach(s=>{t+=typeof s=="string"?"- "+s+"\n":"\n"+(s.title||"")+"\n"+ps(s.points,1)+"\n"});
+t+="\n"+T[1]+"\n"+(r.terms||[]).map(m=>"- "+m.en+" = "+m.ar+(m.note?" : "+m.note:"")).join("\n")+"\n";
+if(r.questions&&r.questions.length)t+="\n"+T[2]+"\n"+r.questions.map((q,i)=>(i+1)+". "+q).join("\n")+"\n";
+return t}
+async function sv(l,b){const d=window.claude?await claude.use("downloads"):null;
+if(!d){b.textContent="الحفظ غير متاح هنا";return}
+try{await d.save({filename:(l.title.replace(/[^\w\u0600-\u06FF -]/g,"").trim()||"lesson")+".txt",data:toText(l)});b.textContent="تم الحفظ ✓"}
+catch(e){if(!e||e.code!="declined")b.textContent="ما قدرت أحفظ"}}
+const TPROMPT="Translate this study summary JSON into clear, natural English. Return ONLY JSON with the same structure and keys. Translate every title, point, sub-point, question and each term note into English. Keep each term en and ar values exactly unchanged. Do not add or remove any information.";
+async function tran(l,b,o){
+if(l.lang=="en"){l.lang="ar";save();render();return}
+if(l.en){l.lang="en";save();render();return}
+b.disabled=true;b.textContent="Translating…";
+try{const s=window.claude?await claude.use("sample"):null;
+if(!s){b.disabled=false;b.textContent="غير متاح هنا";return}
+const r=await s.json(TPROMPT+"\n\n"+JSON.stringify(l.r));
+if(!r||!Array.isArray(r.summary))throw 0;
+l.en=r;l.lang="en";save();render()}
+catch(e){b.disabled=false;b.textContent="فشلت الترجمة، جرّب مرة ثانية"}}
+const QPROMPT="Create an interactive quiz in Arabic from the lesson below. Return ONLY JSON: {questions:[...]} with 8 questions, about half true/false and half multiple choice, mixed together in lesson order. Each question: {type:'tf' or 'mc', q: the question or statement in simple Arabic (keep technical terms in English as they appear in the lesson), options: for mc exactly 4 short options (one correct, the wrong ones plausible and taken from other concepts in the lesson), answer: for tf true or false, for mc the index 0-3 of the correct option, why: one short Arabic sentence explaining the answer from the lesson}. For false statements, change one fact of a true statement from the lesson. Use only information from the lesson and be accurate.";
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+async function quiz(l,b,h){h.qb=b;
+if(h.firstChild){h.replaceChildren();return}
+let Q=l.qz;
+if(!Q){b.disabled=true;b.textContent="جاري تجهيز الأسئلة…";
+try{const s=window.claude?await claude.use("sample"):null;
+if(!s){b.textContent="غير متاح هنا";b.disabled=false;return}
+const r=await s.json(QPROMPT+"\n\nLesson:\n"+l.text.slice(0,30000));
+Q=((r&&r.questions)||[]).filter(x=>x&&x.q&&(x.type=="tf"||(x.type=="mc"&&Array.isArray(x.options)&&x.options.length>1)));
+if(Q.length<3)throw 0;l.qz=Q;save()}
+catch(e){b.textContent=e&&e.code=="not_granted"?"ما انقبل الإذن، جرّب مرة ثانية":"صار خطأ، جرّب مرة ثانية";b.disabled=false;return}
+b.disabled=false;b.textContent="🎯 اختبرني"}
+play(l,Q,h)}
+function play(l,Q,h,full){full=full||Q;
+const qs=Q.map(x=>{if(x.type!="mc")return x;const o=x.options.map((t,i)=>({t,c:i==x.answer}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{...x,o}});
+let i=0,sc=0,st=0;const bad=[],card=el("div","qb");h.replaceChildren(card);
+function end(){const p=Math.round(sc/qs.length*100);
+card.append(el("h2","",(p==100?"🏆":p>=70?"🎉":p>=40?"💪":"📚")+" "+sc+" من "+qs.length),el("div","m",p==100?"علامة كاملة! أنت جاهز":p>=70?"ممتاز، شوي مراجعة وتخلص":p>=40?"بداية حلوة، راجع الأخطاء":"عادي، راجع الدرس وجرّب مرة ثانية"));
+const r=el("div","row");r.style.marginTop="10px";
+if(bad.length){const a=el("button","","🔁 أعد الأسئلة الغلط");a.onclick=()=>play(l,bad,h,full);r.append(a)}
+const n=el("button","ghost","🔄 أعد الاختبار");n.onclick=()=>play(l,full,h,full);
+const w=el("button","ghost","✨ أسئلة جديدة");w.onclick=()=>{l.qz=null;save();h.replaceChildren();quiz(l,h.qb,h)};
+const z=el("button","ghost","إغلاق");z.onclick=()=>h.replaceChildren();
+r.append(n,w,z);card.append(r)}
+function next(){card.replaceChildren();if(i>=qs.length)return end();
+const x=qs[i],pb=el("div","pb"),f=el("i");f.style.width=(i/qs.length*100)+"%";pb.append(f);
+card.append(pb,el("div","m","السؤال "+(i+1)+" من "+qs.length+(st>1?"  🔥 "+st+" متتالية":"")),el("h2","",x.q));
+const tf=x.answer===true||x.answer=="true",opts=x.type=="tf"?[{t:"✅ صح",c:tf},{t:"❌ غلط",c:!tf}]:x.o,fb=el("div"),nb=el("button","","التالي ←"),og=el("div");nb.hidden=true;nb.onclick=()=>{i++;next()};
+const bs=opts.map(o=>{const b=el("button","opt",o.t);b.onclick=()=>{bs.forEach(y=>y.disabled=true);
+if(o.c){sc++;st++}else{st=0;bad.push(x);bs[opts.findIndex(z=>z.c)].classList.add("ok")}
+b.classList.add(o.c?"ok":"no");
+fb.replaceChildren(el("div","fb",(o.c?pick(["🎉 ممتاز!","💪 صح عليك!","🔥 كفو!"]):pick(["😅 قريب!","🤔 مو هذي!","📌 انتبه لها"]))+(x.why?" "+x.why:"")));
+nb.hidden=false;nb.textContent=i==qs.length-1?"النتيجة 🏁":"التالي ←"};return b});
+og.append(...bs);card.append(og,fb,nb)}
+next()}
+async function run(l,b,o){
+b.disabled=true;b.textContent="جاري التلخيص…";const msg=el("div","m");o.replaceChildren(msg);
+try{const s=window.claude?await claude.use("sample"):null;
+if(!s){msg.textContent="التلخيص يشتغل فقط من رابط Claude وأنت مسجل دخول.";return}
+const r=await s.json(PROMPT+"\n\nLesson:\n"+l.text.slice(0,30000));
+if(!r||!Array.isArray(r.summary))throw 0;
+l.r=r;l.en=null;l.lang="ar";save();render()}
+catch(e){msg.textContent=e&&e.code=="not_granted"?"ما انقبل الإذن. جرّب مرة ثانية ووافق عليه.":e&&e.code=="rate_limited"?"طلبات كثيرة، انتظر شوي.":"صار خطأ في التلخيص، جرّب مرة ثانية."}
+finally{b.disabled=false;b.textContent=l.r?"أعد التلخيص":"لخّص"}}
+function render(){const box=$("ls");box.replaceChildren();
+if(!L.some(l=>l.sub===cur))box.append(el("div","card m","ما أضفت دروس بعد. ألصق أول درس فوق."));
+L.forEach((l,i)=>{if(l.sub!==cur)return;const c=el("div","card"),o=el("div");c.append(el("h2","",l.title),el("div","m",l.text.length+" حرف"+(l.text.length>30000?" (يُلخَّص أول 30000 حرف فقط)":"")));
+if(l.r){const en=l.lang=="en"&&!!l.en;show(o,en?l.en:l.r,en)}
+const b=el("button","",l.r?"أعد التلخيص":"لخّص"),d=el("button","ghost","حذف"),row=el("div","row");
+const qh=el("div");b.onclick=()=>run(l,b,o);
+d.onclick=()=>{if(d.dataset.k){L.splice(i,1);save();render()}else{d.dataset.k=1;d.textContent="اضغط مرة ثانية للتأكيد"}};
+const hb=el("button","ghost",hid.has(l.at)?"إظهار":"إخفاء");o.hidden=hid.has(l.at);hb.onclick=()=>{hid.has(l.at)?hid.delete(l.at):hid.add(l.at);o.hidden=hid.has(l.at);hb.textContent=o.hidden?"إظهار":"إخفاء"};row.append(hb,b,d);if(l.r){const tb=el("button","ghost",l.lang=="en"?"عرض بالعربي":"Translate to English");tb.onclick=()=>tran(l,tb,o);const sb=el("button","ghost","حفظ كملف");sb.onclick=()=>sv(l,sb);row.append(tb,sb);const qz=el("button","ghost","🎯 اختبرني");qz.onclick=()=>quiz(l,qz,qh);row.append(qz)}if(S.length>1){const sel=el("select");sel.append(new Option("نقل إلى…",""));S.filter(x=>x!==cur).forEach(x=>sel.append(new Option(x,x)));sel.onchange=()=>{if(sel.value){l.sub=sel.value;save();render()}};row.append(sel)}c.append(row,qh,o);box.append(c)});terms()}
+function terms(){const m=new Map();L.filter(l=>l.sub===cur).forEach(l=>l.r&&(l.r.terms||[]).forEach(x=>{const k=String(x.en||"").toLowerCase();if(k&&!m.has(k))m.set(k,x)}));
+const q=$("q").value.trim().toLowerCase();
+const rows=[...m.values()].filter(x=>!q||(x.en+" "+x.ar).toLowerCase().includes(q));
+$("tt").replaceChildren(rows.length?table(rows):el("div","m","ما فيه مصطلحات بعد. لخّص درس أولا."))}
+$("add").onclick=()=>{const t=$("tx").value.trim();if(!t)return;L.unshift({title:$("ti").value.trim()||"درس بدون عنوان",text:t,at:Date.now(),sub:cur});save();$("ti").value=$("tx").value="";render()};
+const CDN="https://cdnjs.cloudflare.com/ajax/libs/",libs={};
+function lib(u){return libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=CDN+u;s.onload=ok;s.onerror=()=>{delete libs[u];no(new Error("load"))};document.head.append(s)}))}
+const buf=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsArrayBuffer(f)});
+async function readFile(f){const n=f.name.toLowerCase();
+if(n.endsWith(".pdf")){await lib("pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+"pdf.js/3.11.174/pdf.worker.min.js";
+const d=await pdfjsLib.getDocument({data:await buf(f)}).promise;let t="";
+for(let p=1;p<=d.numPages;p++){const c=await(await d.getPage(p)).getTextContent();t+=c.items.map(i=>i.str).join(" ")+"\n"}return t}
+if(n.endsWith(".docx")){await lib("mammoth/1.6.0/mammoth.browser.min.js");return (await mammoth.extractRawText({arrayBuffer:await buf(f)})).value}
+if(n.endsWith(".pptx")){await lib("jszip/3.10.1/jszip.min.js");const z=await JSZip.loadAsync(await buf(f));
+const num=k=>parseInt(k.match(/\d+/g).pop());
+const names=Object.keys(z.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>num(a)-num(b));
+let t="";for(const k of names){const doc=new DOMParser().parseFromString(await z.file(k).async("string"),"application/xml");
+t+="Slide "+num(k)+":\n"+[...doc.getElementsByTagName("a:p")].map(p=>[...p.getElementsByTagName("a:t")].map(e=>e.textContent).join("")).filter(Boolean).join("\n")+"\n\n"}return t}
+return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsText(f)})}
+$("fl").onchange=async e=>{const f=e.target.files[0];if(!f)return;const st=$("st");st.textContent="جاري قراءة الملف…";
+try{const t=(await readFile(f)).trim();
+if(t.length<20){st.textContent="ما لقيت نص في الملف. إذا هو PDF ممسوح ضوئيا (صور) تحتاج نسخة نصية.";return}
+$("tx").value=t;if(!$("ti").value)$("ti").value=f.name.replace(/\.\w+$/,"");st.textContent="تمت القراءة ("+t.length+" حرف). اضغط أضف الدرس."}
+catch(x){st.textContent="ما قدرت أقرأ الملف. جرّب ملف ثاني أو الصق النص."}
+e.target.value=""};
+$("q").oninput=terms;
+function tab(n){$("ls").hidden=n!=1;$("tm").hidden=n!=2;$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2)}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+let cur=null,S=[];try{S=JSON.parse(localStorage.getItem("subs-v1")||"[]")}catch(e){S=[]}
+const saveS=()=>{try{localStorage.setItem("subs-v1",JSON.stringify(S))}catch(e){}};
+if(L.some(l=>l.sub==null)){L.forEach(l=>{if(l.sub==null)l.sub="عام"});if(!S.includes("عام"))S.push("عام");save();saveS()}
+function home(){cur=null;$("hm").hidden=false;$("mn").hidden=true;const b=$("sl");b.replaceChildren();
+if(!S.length)b.append(el("div","card m","أضف اسم أول مادة فوق، وبعدها افتحها وأضف دروسك."));
+S.forEach(n=>{const c=el("div","card"),k=L.filter(l=>l.sub===n).length,o=el("button","ghost","فتح"),d=el("button","ghost","حذف المادة"),r=el("div","row");
+o.onclick=()=>openS(n);
+d.onclick=()=>{if(d.dataset.k){L=L.filter(l=>l.sub!==n);S=S.filter(x=>x!==n);save();saveS();home()}else{d.dataset.k=1;d.textContent="سيحذف كل دروسها. اضغط للتأكيد"}};
+r.append(o,d);c.append(el("h2","","📁 "+n),el("div","m",k+" درس"),r);b.append(c)})}
+function openS(n){cur=n;$("hm").hidden=true;$("mn").hidden=false;$("sh").textContent="📁 "+n;$("ha").textContent="إخفاء الكل";tab(1);render()}
+$("sa").onclick=()=>{const n=$("sn").value.trim();if(!n||S.includes(n))return;S.push(n);saveS();$("sn").value="";home()};
+$("bk").onclick=home;
+$("sd").onclick=async()=>{const b=$("sd"),d=window.claude?await claude.use("downloads"):null,ls=L.filter(l=>l.sub===cur&&l.r);
+if(!d||!ls.length){b.textContent=d?"لخّص درس واحد على الأقل أولا":"الحفظ غير متاح هنا";return}
+try{await d.save({filename:(cur.replace(/[^\w\u0600-\u06FF -]/g,"").trim()||"subject")+".txt",data:ls.map(toText).join("\n==========\n\n")});b.textContent="تم الحفظ ✓"}
+catch(e){if(!e||e.code!="declined")b.textContent="ما قدرت أحفظ"}};
+$("sc").onclick=async()=>{const b=$("sc"),x=$("sx"),ls=L.filter(l=>l.sub===cur&&l.r);x.hidden=true;
+if(!ls.length){b.textContent="لخّص درس واحد على الأقل أولا";return}
+const t=cur+"\n\n"+ls.map(toText).join("\n==========\n\n");
+if(navigator.share){try{await navigator.share({title:cur,text:t});return}catch(e){if(e&&e.name=="AbortError")return}}
+try{await navigator.clipboard.writeText(t);b.textContent="تم النسخ ✓ الصقه في أي محادثة";return}catch(e){}
+x.hidden=false;x.value=t;x.select();b.textContent="انسخ النص من المربع"};
+const hid=new Set();
+const VIEW="https://stirring-beijinho-1eb1ea.netlify.app/";
+function b64(u){let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+async function pack(o){const u=new TextEncoder().encode(JSON.stringify(o));
+if(window.CompressionStream){const s=new Blob([u]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "z"+b64(new Uint8Array(await new Response(s).arrayBuffer()))}
+return "u"+b64(u)}
+$("sc").onclick=()=>{$("sp").hidden=!$("sp").hidden};
+$("sf").onclick=()=>{$("sd").click();$("sm").textContent="احفظ الملف ثم أرسله بالواتساب أو الإيميل."};
+$("sk").onclick=async()=>{const m=$("sm"),i=$("sl2"),ls=L.filter(l=>l.sub===cur&&l.r);
+if(!ls.length){m.textContent="لخّص درس واحد على الأقل أولا";return}
+if(!VIEW){m.textContent="رابط العرض غير مفعّل بعد. أرسل كملف حاليا.";return}
+m.textContent="جاري تجهيز الرابط…";
+try{const h=await pack({n:cur,l:ls.map(l=>({t:l.title,r:l.r,e:l.en||null}))});
+const u=VIEW+"#"+h;i.hidden=false;i.value=u;i.select();
+const w=u.length>6000?"الرابط طويل وقد لا يفتح في بعض التطبيقات، الأفضل ترسل ملف. ":"";
+try{await navigator.clipboard.writeText(u);m.textContent=w+"تم نسخ الرابط ✓"}catch(e){m.textContent=w+"انسخ الرابط من المربع."}}
+catch(e){m.textContent="ما قدرت أجهز الرابط."}};
+$("ha").onclick=()=>{const ls=L.filter(l=>l.sub===cur),all=ls.length>0&&ls.every(l=>hid.has(l.at));ls.forEach(l=>all?hid.delete(l.at):hid.add(l.at));$("ha").textContent=all?"إخفاء الكل":"إظهار الكل";render()};
+home();
+</script>
+</body>
+</html>
